@@ -1,0 +1,5 @@
+*.docx
+*.zip
+P*.png
+_debug*.png
+_test*.png

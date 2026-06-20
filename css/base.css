@@ -1,0 +1,268 @@
+/* ============================================================
+   林草病虫害信息展示网站 — 全局样式表
+   视觉方向："植物检疫实验室" (Phytosanitary Lab)
+   设计系统：冷灰不锈钢台面 + 标签带四色编码 + 载玻片白卡片
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. Design Tokens
+   ---------------------------------------------------------- */
+:root {
+    /* 基底色 */
+    --bench-steel:    #E8E5DF;  /* 实验台不锈钢 — 页面底色（冷灰） */
+    --slide-glass:    #FAF9F7;  /* 载玻片白 — 卡片/内容区背景 */
+    --india-ink:      #1E1E1E;  /* 印度墨水 — 正文文字 */
+    --ink-soft:       #4A4540;  /* 淡墨水 — 次要文字 */
+
+    /* 标签带四色编码 */
+    --label-blue:     #3B6B8A;  /* 蓝色标签带 — 主色调、链接、信息 */
+    --label-green:    #4A7A5C;  /* 绿色标签带 — 安全/健康/积极 */
+    --label-yellow:   #C8983B;  /* 黄色标签带 — 注意/中度风险 */
+    --label-red:      #A6504A;  /* 红色标签带 — 预警/严重危害 */
+
+    /* 实验室器材辅助色 */
+    --petri-shadow:   #CCC8C0;  /* 培养皿阴影 — 边框/分割线 */
+    --ethanol-blue:   #D5E3ED;  /* 乙醇淡蓝 — 信息面板 */
+    --media-agar:     #F0EDE6;  /* 培养基琼脂 — 输入框底色 */
+    --pipette-tip:    #7A8A9A;  /* 移液器吸头灰 — 占位符文字 */
+
+    /* 阴影 */
+    --shadow-sm:      0 1px 3px rgba(30, 30, 30, 0.06);
+    --shadow-md:      0 2px 8px rgba(30, 30, 30, 0.10);
+    --shadow-lg:      0 4px 16px rgba(30, 30, 30, 0.12);
+
+    /* 布局 */
+    --nav-height:     56px;
+    --max-width:      1140px;
+    --radius:         3px;
+}
+
+/* 全局微动效 */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+.tab-panel.active { animation: fadeInUp 0.35s ease; }
+
+/* 暗色主题 */
+[data-theme="dark"] {
+    --bench-steel:    #1E1F1C;
+    --slide-glass:    #282923;
+    --india-ink:      #E0DDD7;
+    --ink-soft:       #ACA99F;
+    --label-blue:     #6B9BB8;
+    --label-green:    #6D9E7A;
+    --label-yellow:   #D4A84B;
+    --label-red:      #C06E66;
+    --petri-shadow:   #3D3C36;
+    --ethanol-blue:   #2A3036;
+    --media-agar:     #2C2B27;
+    --pipette-tip:    #88867E;
+    --shadow-sm:      0 1px 3px rgba(0,0,0,0.20);
+    --shadow-md:      0 2px 8px rgba(0,0,0,0.28);
+    --shadow-lg:      0 4px 16px rgba(0,0,0,0.35);
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--petri-shadow);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--pipette-tip);
+    transition: color 0.2s, border-color 0.2s;
+    margin-left: 6px;
+}
+
+.theme-toggle:hover {
+    color: var(--label-yellow);
+    border-color: var(--label-yellow);
+}
+
+/* ----------------------------------------------------------
+   2. Reset & Base
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--india-ink);
+    background-color: var(--bench-steel);
+    padding-top: var(--nav-height);
+    letter-spacing: 0.5px;
+}
+
+.skip-link { position:absolute; top:-100px; left:12px; z-index:200; padding:8px 16px; background:var(--label-blue); color:#fff; font-size:13px; border-radius:0 0 var(--radius) var(--radius); text-decoration:none; transition:top 0.2s; }
+.skip-link:focus { top:0; }
+
+/* 键盘可访问性 */
+:focus-visible {
+    outline: 2px solid var(--label-blue);
+    outline-offset: 2px;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, details summary:focus-visible {
+    outline: 2px solid var(--label-blue);
+    outline-offset: 1px;
+    border-radius: 2px;
+}
+
+/* ----------------------------------------------------------
+   3. Typography
+   ---------------------------------------------------------- */
+h1, h2, h3, h4 {
+    font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    color: var(--india-ink);
+    line-height: 1.35;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.scientific-name {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--label-blue);
+    font-style: italic;
+}
+
+.data-value {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.data-label {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--pipette-tip);
+}
+
+.meta-text {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--pipette-tip);
+}
+
+a {
+    color: var(--label-blue);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--label-red);
+}
+
+/* ----------------------------------------------------------
+   15. Page Title Banner
+   ---------------------------------------------------------- */
+.page-banner {
+    margin-bottom: 36px;
+}
+
+.page-banner h1 {
+    margin-bottom: 8px;
+}
+
+.page-banner .banner-subtitle {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--pipette-tip);
+    letter-spacing: 2px;
+}
+
+/* ----------------------------------------------------------
+   16. Utility Classes
+   ---------------------------------------------------------- */
+.clearfix::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+.text-green { color: var(--label-green); }
+.text-red { color: var(--label-red); }
+.text-yellow { color: var(--label-yellow); }
+.text-blue { color: var(--label-blue); }
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: 72px;
+    right: max(24px, calc((100vw - var(--max-width)) / 2 + 24px));
+    z-index: 9999;
+    background: var(--label-green);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    transform: translateX(120%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.35s ease, visibility 0.35s;
+    pointer-events: none;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast.toast-error {
+    background: var(--label-red);
+}
+
+.text-green { color: var(--label-green); }
+.text-red { color: var(--label-red); }
+.text-yellow { color: var(--label-yellow); }
+.text-blue { color: var(--label-blue); }
+
+/* ----------------------------------------------------------
